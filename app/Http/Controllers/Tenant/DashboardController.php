@@ -13,7 +13,7 @@ class DashboardController extends Controller
         return Inertia::render('Tenant/Dashboard', [
             'tenant' => [
                 'id' => tenant('id'),
-                'name' => tenant('name'),
+                'company_name' => tenant('company_name'),
             ],
             'user' => auth()->user(),
         ]);

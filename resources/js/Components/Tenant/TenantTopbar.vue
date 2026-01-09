@@ -34,11 +34,24 @@ import { ref, computed } from 'vue'
 import Avatar from 'primevue/avatar'
 import Menu from 'primevue/menu'
 import Button from 'primevue/button'
+import { router } from '@inertiajs/vue3'
 
-const tenantName = 'Clínica Demo'
+const props = defineProps({
+  // Define any props if needed
+  tenantName: {
+    type: String,
+    default: 'Tenant Name'
+  },
+  user: {
+    type: Object,
+    default: () => ({ name: 'User Name' })
+  }
+})
 
-const user = {
-  name: 'Juan Pérez'
+const tenantName = props.tenantName
+
+const user = props.user || {
+  name: 'User Name' 
 }
 
 const initials = computed(() =>
@@ -50,9 +63,13 @@ const initials = computed(() =>
 
 const menu = ref(null)
 
+const go = (routeName) => {
+  router.post(route(routeName))
+}
+
 const userMenu = [
   { label: 'Perfil', icon: 'pi pi-user', to: '/profile' },
-  { label: 'Cerrar sesión', icon: 'pi pi-sign-out', command: () => { /* logout */ } }
+  { label: 'Cerrar sesión', icon: 'pi pi-sign-out', command: () => { go('tenant.logout') } }
 ]
 
 const toggle = (event) => {
