@@ -91,7 +91,7 @@ Route::middleware([
 
         // Tickets
         Route::resource('tickets', TicketController::class)
-            ->only(['index', 'create', 'store', 'show', 'edit', 'update']);
+            ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
 
         // Partes de Trabajo
         Route::resource('work-orders', WorkOrderController::class)

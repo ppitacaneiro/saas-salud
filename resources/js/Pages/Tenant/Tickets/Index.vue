@@ -162,7 +162,7 @@ const onPage = (event) => {
 /* Confirmar eliminación */
 const confirmDelete = (id) => {
   confirm.require({
-    message: '¿Estás seguro de eliminar este cliente?',
+    message: '¿Estás seguro de eliminar este ticket?',
     header: 'Confirmar eliminación',
     icon: 'pi pi-exclamation-triangle',
     acceptLabel: 'Sí, eliminar',

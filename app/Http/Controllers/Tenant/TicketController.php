@@ -145,6 +145,10 @@ class TicketController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $ticket = $this->ticketService->findById((int)$id);
+        $this->ticketService->delete($ticket);
+
+        return redirect()->route('tickets.index')
+            ->with('success', 'Ticket eliminado exitosamente.');
     }
 }

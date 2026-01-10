@@ -104,6 +104,17 @@ class TicketService
     }
 
     /**
+     * Eliminar un ticket
+     *
+     * @param Ticket $ticket
+     * @return void
+     */
+    public function delete(Ticket $ticket): void
+    {
+        $ticket->delete();
+    }
+
+    /**
      * Obtener ticket abierto de un cliente
      *
      * @param Client $client
