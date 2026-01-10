@@ -11,6 +11,7 @@ use App\Enums\TicketUrgency;
 use App\Services\Tenant\ClientService;
 use App\Services\Tenant\FaultTypeService;
 use App\Http\Requests\Tenant\StoreTicketRequest;
+use App\Http\Requests\Tenant\UpdateTicketRequest;
 
 class TicketController extends Controller
 {
@@ -130,9 +131,13 @@ class TicketController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateTicketRequest $request, string $id)
     {
-        //
+        $ticket = $this->ticketService->findById((int)$id);
+        $this->ticketService->update($ticket, $request->validated());
+
+        return redirect()->route('tickets.index')
+            ->with('success', 'Ticket actualizado exitosamente.');
     }
 
     /**
